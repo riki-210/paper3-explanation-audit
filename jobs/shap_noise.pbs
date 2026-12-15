@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N p3_shapnoise
+#PBS -q gpu
+#PBS -l select=1:ncpus=2:ngpus=1:mem=24gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+# qsub -v REGION=XR_ELBOW jobs/shap_noise.pbs     (also XR_HAND, XR_SHOULDER)
+cd $PBS_O_WORKDIR
+source ~/miniforge3/etc/profile.d/conda.sh
+conda activate fm
+export MURA_REPO=$HOME/repo_collect
+python run_shap_noise.py --region $REGION

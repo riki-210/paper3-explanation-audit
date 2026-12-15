@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N seedstab
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+# qsub jobs/seed_stab_mri.pbs     (from ~/mediinsight_project/paper3; needs run_seed43..46 and run_nobias_keepw)
+cd $PBS_O_WORKDIR
+source ~/miniforge3/etc/profile.d/conda.sh
+conda activate /home/ambalika.s/miniforge3/envs/adni
+P=$HOME/adni_project/data
+python run_seed_stability_mri.py --project-root $P/ADNI_Project --processed-root $P/processed --ckpt-root $P/ADNI_Project/checkpoints --fold 1 --out out/seed_stab_mri > out/seed_stab_mri_fold1.md 2>&1
+echo done

@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N p3_smoke
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb
+#PBS -l walltime=00:30:00
+#PBS -j oe
+# Edit the 4 paths below, check the #PBS lines against your other job scripts, then: qsub jobs/smoke.pbs
+cd $PBS_O_WORKDIR
+export MURA_REPO=$HOME/mura-fm-eval                       # folder that contains training/preprocessing_v2.py
+MODEL_DIR=$HOME/hf_cache/dinov2-base                      # same --model-dir you used for Paper 2
+RES=$HOME/mediinsight_project/results
+IDX=$MURA_REPO/data/test_index.csv
+ROOT=                                                     # data root if image_path in the CSV is relative (e.g. /path/containing/MURA-v1.1)
+# source your venv / conda here, same as the Paper 2 jobs
+python tests_numpy.py || exit 1
+python run_explain.py --run-dir $RES/tier2_XR_ELBOW_dinov2_base_s1 --model-dir $MODEL_DIR --index-csv $IDX \
+    ${ROOT:+--data-root $ROOT} --region XR_ELBOW --n 6 --n-sanity 3 --shap-perm 2 --limit 40 --out out_smoke
+python analyse.py out_smoke

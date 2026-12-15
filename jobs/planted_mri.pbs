@@ -1,0 +1,14 @@
+#!/bin/bash
+#PBS -N p3_plant_mri
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb
+#PBS -l walltime=10:00:00
+#PBS -j oe
+# qsub -v RHO=0.9,SEED=1,FOLD=1 jobs/planted_mri.pbs     Uses the ADNI environment, NOT fm.
+cd $PBS_O_WORKDIR
+source ~/miniforge3/etc/profile.d/conda.sh
+conda activate adni
+P=$HOME/adni_project/data
+python -u run_planted_mri.py --project-root $P/ADNI_Project --processed-root $P/processed \
+   --weights-dir $P/ADNI_Project/checkpoints/run_nobias_keepw/final --fold ${FOLD:-1} --rho $RHO --seed $SEED \
+   --epochs 30 --workers 3 --out out/planted_mri

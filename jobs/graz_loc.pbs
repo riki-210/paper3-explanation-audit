@@ -1,0 +1,11 @@
+#!/bin/bash
+#PBS -N graz_loc
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+# qsub -W depend=afterok:<train job id> -v SEED=1,IMG=224 jobs/graz_loc.pbs
+cd $PBS_O_WORKDIR
+source ~/miniforge3/etc/profile.d/conda.sh
+conda activate fm
+python graz/graz_localization.py --run-dir out/graz_dino_s${SEED}_${IMG} --model-dir $HOME/hf_cache/dinov2-base --out out/graz_loc_s${SEED}_${IMG} --n 200 --shap-perm 8

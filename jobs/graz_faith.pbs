@@ -1,0 +1,11 @@
+#!/bin/bash
+#PBS -N gzfaith
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb
+#PBS -l walltime=05:00:00
+#PBS -j oe
+# qsub -v SEED=1,IMG=224 jobs/graz_faith.pbs     (and IMG=448)
+cd $PBS_O_WORKDIR
+source ~/miniforge3/etc/profile.d/conda.sh
+conda activate fm
+python graz/graz_faithfulness.py --run-dir out/graz_dino_s${SEED}_${IMG} --model-dir $HOME/hf_cache/dinov2-base --out out/graz_faith_s${SEED}_${IMG} --layer 3 --n 200 --seed ${SEED}

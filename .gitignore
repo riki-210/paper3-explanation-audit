@@ -1,0 +1,14 @@
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.o[0-9]*
+*.e[0-9]*
+*.tgz
+*.zip
+__pycache__/
+out/
+out_smoke/
+data/
+figs/

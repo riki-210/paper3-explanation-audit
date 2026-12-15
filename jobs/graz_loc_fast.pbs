@@ -1,0 +1,10 @@
+#!/bin/bash
+#PBS -N glocfast
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+cd $PBS_O_WORKDIR
+source ~/miniforge3/etc/profile.d/conda.sh
+conda activate fm
+python graz/graz_localization.py --run-dir out/graz_dino_s${SEED}_${IMG} --model-dir $HOME/hf_cache/dinov2-base --out out/graz_loc_fast_s${SEED}_${IMG} --n 200 --no-shap

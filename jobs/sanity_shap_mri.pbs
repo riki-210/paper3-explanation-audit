@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N san_shap_mri
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+# qsub jobs/sanity_shap_mri.pbs   (5 folds; adni environment)
+cd $PBS_O_WORKDIR
+source ~/miniforge3/etc/profile.d/conda.sh
+conda activate adni
+P=$HOME/adni_project/data
+for F in 1 2 3 4 5; do
+  python run_sanity_shap.py --domain mri --project-root $P/ADNI_Project --processed-root $P/processed --weights-dir $P/ADNI_Project/checkpoints/run_nobias_keepw/final --fold $F --maps out/ADNI_mri/ResNet34_fold${F}_maps.npz --out out/sanity_shap_mri
+done
+python run_sanity_shap.py --summarise out/sanity_shap_mri

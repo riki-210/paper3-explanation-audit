@@ -1,0 +1,22 @@
+#!/bin/bash
+#PBS -N p3_explain
+#PBS -q gpu
+#PBS -l select=1:ncpus=2:ngpus=1:mem=16gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+cd $PBS_O_WORKDIR
+source ~/miniforge3/etc/profile.d/conda.sh
+conda activate fm
+export MURA_REPO=$HOME/repo_collect
+MODEL_DIR=$HOME/hf_cache/dinov2-base
+RES=$HOME/mediinsight_project/results
+IDX=$HOME/mediinsight_project/test_index.csv
+OUT=out/${REGION}_${VARIANT}
+for S in 1 2 3; do
+  TAG=tier2_${REGION}_dinov2_${VARIANT}_s${S}
+  [ -f $OUT/$TAG.json ] && continue
+  python run_explain.py --run-dir $RES/$TAG --model-dir $MODEL_DIR --index-csv $IDX \
+      --region $REGION --n 100 --n-sanity 30 --shap-perm 16 --out $OUT
+done
+python analyse.py $OUT > $OUT/analysis.txt
+echo done $REGION $VARIANT

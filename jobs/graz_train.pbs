@@ -1,0 +1,11 @@
+#!/bin/bash
+#PBS -N graz_dino
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+# qsub -N gz224 -v SEED=1,IMG=224 jobs/graz_train.pbs     (also IMG=448)
+cd $PBS_O_WORKDIR
+source ~/miniforge3/etc/profile.d/conda.sh
+conda activate fm
+python graz/train_graz_dino.py --model-dir $HOME/hf_cache/dinov2-base --out out/graz_dino_s${SEED}_${IMG} --seed ${SEED} --img-size ${IMG}

@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N p3_mri_expl
+#PBS -q gpu
+#PBS -l select=1:ncpus=2:ngpus=1:mem=16gb
+#PBS -l walltime=03:00:00
+#PBS -j oe
+# qsub -v FOLD=1 jobs/mri_explain.pbs   (folds 1..5)    Uses the ADNI environment, NOT fm.
+cd $PBS_O_WORKDIR
+source ~/miniforge3/etc/profile.d/conda.sh
+conda activate adni
+P=$HOME/adni_project/data
+python run_explain_mri.py --project-root $P/ADNI_Project --processed-root $P/processed \
+   --weights-dir $P/ADNI_Project/checkpoints/run_nobias_keepw/final --fold $FOLD --out out/ADNI_mri

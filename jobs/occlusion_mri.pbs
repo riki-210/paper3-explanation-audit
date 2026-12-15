@@ -1,0 +1,14 @@
+#!/bin/bash
+#PBS -N occmri
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+# qsub jobs/occlusion_mri.pbs     (from ~/mediinsight_project/paper3; needs run_nobias_keepw weights for folds 1-5)
+cd $PBS_O_WORKDIR
+source ~/miniforge3/etc/profile.d/conda.sh
+conda activate /home/ambalika.s/miniforge3/envs/adni
+P=$HOME/adni_project/data
+mkdir -p out
+python run_occlusion_mri.py --project-root $P/ADNI_Project --processed-root $P/processed --weights-root $P/ADNI_Project/checkpoints/run_nobias_keepw/final --folds 1,2,3,4,5 --out out/occlusion_mri > out/occlusion_mri.md 2>&1
+echo done

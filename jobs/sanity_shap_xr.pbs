@@ -1,0 +1,19 @@
+#!/bin/bash
+#PBS -N san_shap_xr
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb
+#PBS -l walltime=05:00:00
+#PBS -j oe
+# qsub jobs/sanity_shap_xr.pbs   (9 base models: 3 regions x seeds 1-3)
+cd $PBS_O_WORKDIR
+source ~/miniforge3/etc/profile.d/conda.sh
+conda activate fm
+export MURA_REPO=$HOME/repo_collect
+MODEL_DIR=$HOME/hf_cache/dinov2-base
+RES=$HOME/mediinsight_project/results
+IDX=$HOME/mediinsight_project/test_index.csv
+for R in XR_ELBOW XR_HAND XR_SHOULDER; do for S in 1 2 3; do
+  T=tier2_${R}_dinov2_base_s${S}
+  python run_sanity_shap.py --domain xr --run-dir $RES/$T --model-dir $MODEL_DIR --index-csv $IDX --region $R --maps out/${R}_base/${T}_maps.npz --out out/sanity_shap
+done; done
+python run_sanity_shap.py --summarise out/sanity_shap

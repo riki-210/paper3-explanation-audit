@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N p3_planted
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=24gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+cd $PBS_O_WORKDIR
+source ~/miniforge3/etc/profile.d/conda.sh
+conda activate fm
+export MURA_REPO=$HOME/repo_collect
+python run_planted.py --model-dir $HOME/hf_cache/dinov2-base \
+   --index-csv $HOME/mediinsight_project/test_index.csv \
+   --pooled-csv $HOME/repo_collect/data/partitions/pooled_index.csv \
+   --data-root $HOME/mediinsight_project/data --region XR_ELBOW --rho $RHO --seed $SEED \
+   --epochs 6 --workers 3 --out out/planted
